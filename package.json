@@ -52,6 +52,6 @@
     "typescript": "*"
   },
   "dependencies": {
-    "glob": "*"
+    "glob": "^15.0.9"
   }
 }
