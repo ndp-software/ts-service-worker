@@ -24,7 +24,8 @@ self.addEventListener('activate', function (event) {
         .map(cacheName => {
         log(\`Clearing cache \${cacheName}\`);
         return caches.delete(cacheName);
-    }))));
+    })))
+        .then(() => CLAIM_CLIENTS && self.clients.claim()));
 });
 
 self.addEventListener('fetch', function (event) {

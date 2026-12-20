@@ -17,12 +17,14 @@ export type Options = {
   version?: Version
   debug?: boolean
   skipWaiting?: boolean,
+  claimClients?: boolean,
   compact?: boolean
 }
 const defaultOptions: Required<Options> = {
   version: '0.0',
   debug: false,
   skipWaiting: false,
+  claimClients: false,
   compact: false
 }
 
@@ -39,6 +41,7 @@ const defaultOptions: Required<Options> = {
  * - `skipWaiting`: setting to `true` has the same effect as
  *    calling the method as described in the service worker documention
  *    (but simpler!).
+ * - `claimClients`: setting to `true` calls `self.clients.claim()` on activation.
  * = `compact`: output with fewer line feeds and spaces
  */
 export function generateServiceWorker(
@@ -54,6 +57,7 @@ export function generateServiceWorker(
   const varsBlock =
     generateFlag('DEBUG', options.debug) +
     generateFlag('SKIP_WAITING', options.skipWaiting) +
+    generateFlag('CLAIM_CLIENTS', options.claimClients) +
     generateVersion(options.version) +
     generateCacheName(options.version) +
     (options.compact ? '' : '\n') +

@@ -10,12 +10,29 @@ describe('generateServiceWorker', () => {
 
     assert.match(actual, /const DEBUG = false;/)
     assert.match(actual, /const SKIP_WAITING = false;/)
+    assert.match(actual, /const CLAIM_CLIENTS = false;/)
     assert.match(actual, /const VERSION = '0\.0';/)
     assert.match(actual, /const CACHE_NAME = '0\.0';/)
     assert.match(actual, /const PRELOAD_PATHS = \[\]\.map\(withOrigin\);/)
     assert.match(actual, /const ROUTES = \[\n  \];/)
     assert.match(actual, /self\.addEventListener\('install'/)
     assert.match(actual, /self\.addEventListener\('fetch'/)
+  })
+
+  test('claims clients when configured without enabling skipWaiting', () => {
+    const actual = generateServiceWorker([], {claimClients: true, compact: true})
+
+    assert.match(actual, /const CLAIM_CLIENTS = true;/)
+    assert.match(actual, /const SKIP_WAITING = false;/)
+    assert.match(actual, /self\.addEventListener\('activate'[\s\S]*event\.waitUntil\([\s\S]*self\.clients\.claim\(\)/)
+    assert.doesNotThrow(() => new Function(actual))
+  })
+
+  test('skipWaiting does not enable clients claim', () => {
+    const actual = generateServiceWorker([], {skipWaiting: true, compact: true})
+
+    assert.match(actual, /const SKIP_WAITING = true;/)
+    assert.match(actual, /const CLAIM_CLIENTS = false;/)
   })
 
   test('generates preload paths, routes, and configured options', () => {

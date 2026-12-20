@@ -10,6 +10,7 @@ export {
 
 export {
   generateServiceWorker,
+  type Options,
   type Plan
 } from './generate.mjs'
 

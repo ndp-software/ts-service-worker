@@ -228,6 +228,7 @@ The following may be provided as `options`, and they affect the generation of th
 
 * `version` – semantic version of the worker. Major or minor version change implies (and forces) a reset of the cache on the browser. It has no other meaning.
 * `skipWaiting` – executes the normal skip waiting logic, and allows your service worker to come into play without all the browser windows being closed.
+* `claimClients` – calls `self.clients.claim()` during activation so the activated worker takes control of already-open pages. This is independent of `skipWaiting` and defaults to `false`.
 * `debug` – outputs log messages as files are fetched. This is too noisy for production, but may be useful to figure out what is going on with your service worker.
 * `compact` – outputs compacted code, as opposed to non-compact easier to read and diff code
 
@@ -252,6 +253,10 @@ That being said, you're not in complete control. Browsers will manage the actual
 Service workers themselves will re-install when they have changed-- based on the browsers' rules but typically a checksum of the `service-worker.js` code itself. This can be confusing at first, though, as new service workers doesn't come into play until it is activated. The default behavior for service workers is to wait until all the windows associated with the service worker are closed, and only then, activate the new service worker. 
 
 If this isn't what you want, you can accelerate this by passing `skipWaiting: true` in the options. This will activate the service worker as soon as it is downloaded-- but it still will not be available as the page first loads. Usually this means it will be ready on the next reload.
+
+#### Claim Clients
+
+To have an activated service worker take control of pages that are already open, pass `claimClients: true`. The activation handler waits for `self.clients.claim()` to complete. This option is independent of `skipWaiting`: either may be enabled without enabling the other.
 
 ## Why TS-Service-Worker?
 
