@@ -46,7 +46,7 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@types/node": "*",
+    "@types/node": "^26.6.12",
     "esbuild": "*",
     "tsx": "*",
     "typescript": "^7.1.2"
